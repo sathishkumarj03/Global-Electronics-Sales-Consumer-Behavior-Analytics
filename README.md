@@ -36,7 +36,7 @@ DIVIDE(
     ),
     DISTINCTCOUNT('Orders'[CustomerID])
 )
-## 📊 Charts & Insights
+## 📊 Charts Explanation
 ### 1. Total Sales, Product Count, Total Products, Total Quantity, and Total Customers by Year (Line Chart)
 X-axis: Year
 
