@@ -1,7 +1,7 @@
 # 🌍 Global Electronics – Power BI Dashboard
 
 ## 📌 Dashboard Overview
-This Power BI project explores **Global Electronics** sales, customer behavior, and product performance. The dashboard delivers insights into revenue growth, product categories, regional sales, demographic patterns, and repeat customer trends. It combines **MySQL data processing** with **Power BI visualization** to enable better decision-making.
+This project analyzes **Global Electronics** retail sales data using **Power BI** to generate insights on revenue, customers, products, categories, and performance across multiple regions and demographics.  
 
 ---
 
@@ -9,25 +9,36 @@ This Power BI project explores **Global Electronics** sales, customer behavior, 
 
 - **Total Sales:** $55.76M  
 ```dax
--- New Measure
 Total Sales = SUM('Orders'[Sales])
-Total Products: 2,517
--- New Measure
+```
+
+- **Total Products:** 2,517  
+```dax
 Total Products = DISTINCTCOUNT('Products'[ProductID])
-Average Order Value (AOV): $2.12K
--- New Measure
+```
+
+- **Average Order Value (AOV):** $2.12K  
+```dax
 Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
-Total Customers: 12K
--- New Measure
+```
+
+- **Total Customers:** 12K  
+```dax
 Total Customers = DISTINCTCOUNT('Customers'[CustomerID])
-Total Stores: 67
--- New Measure
+```
+
+- **Total Stores:** 67  
+```dax
 Total Stores = DISTINCTCOUNT('Stores'[StoreID])
-Total Orders: 26K
--- New Measure
+```
+
+- **Total Orders:** 26K  
+```dax
 Total Orders = COUNTROWS('Orders')
-Repeat Customer Rate: 0.87
--- New Measure
+```
+
+- **Repeat Customer Rate:** 0.87  
+```dax
 Repeat Customer Rate =
 DIVIDE(
     CALCULATE(
@@ -36,76 +47,73 @@ DIVIDE(
     ),
     DISTINCTCOUNT('Orders'[CustomerID])
 )
-## 📊 Charts Explanation
-### 1. Total Sales, Product Count, Total Products, Total Quantity, and Total Customers by Year (Line Chart)
-X-axis: Year
+```
 
-Y-axis: Total Sales
+---
 
-Tooltip: Product Count, Total Products,Total Quantity,Total Customers
-Explanation: Tracks business performance trends over time, showing growth patterns in sales, product portfolio, and customer base.
+## 📊 Charts & Explanations
 
-### 2. Total Sales, First Category, and First Brand by Product Name (Bar Chart)
-X-axis: Total Sales
+### Row 1
+**1. Total Sales, Product Count, Total Products, Total Quantity, and Total Customers by Year (Line Chart)**  
+- **X-axis:** Year  
+- **Y-axis:** Sales, Products, Quantity, Customers  
+```dax
+Total Quantity = SUM('Orders'[Quantity])  
+Year = YEAR('Orders'[OrderDate])
+```
+**Explanation:** Shows sales growth trend and how product availability and customers increased over years.  
 
-Y-axis: Product Name
--- New Measure
-First Category = 
+**2. Total Sales, First Category, and First Brand by Product Name (Bar Chart)**  
+- **X-axis:** Product Name  
+- **Y-axis:** Sales  
+```dax
+First Category =
 CALCULATE(
     FIRSTNONBLANK('GLOBAL_ELECTRONICS'[Category], 1),
     ALLEXCEPT('GLOBAL_ELECTRONICS', 'GLOBAL_ELECTRONICS'[Product_Name])
 )
-
--- New Measure
-First Brand = 
+First Brand =
 CALCULATE(
     FIRSTNONBLANK('GLOBAL_ELECTRONICS'[Brand], 1),
     ALLEXCEPT('GLOBAL_ELECTRONICS', 'GLOBAL_ELECTRONICS'[Product_Name])
 )
-Explanation: Identifies top-performing individual products and their associated categories and brands.
+```
+**Explanation:** Identifies top-performing products with their first-level brand and category split.  
 
-3. Total Sales, Total Orders and Total Customers by Category and Subcategory (Stacked Bar)
-X-axis: Category
-
-Y-axis: Total Sales / Orders / Customers
-
-Legend: Sub-Category
--- New Measure
-Sales by Category = 
-CALCULATE(
-    [Total Sales],
-    ALLEXCEPT('GLOBAL_ELECTRONICS', 'GLOBAL_ELECTRONICS'[Category])
-)
--- New Measure
+**3. Total Sales, Total Orders, and Total Customers by Category and Sub-Category (Stacked Column)**  
+- **X-axis:** Category → Sub-Category  
+- **Y-axis:** Sales, Orders, Customers  
+```dax
+Sales by Category =
+CALCULATE([Total Sales], ALLEXCEPT('GLOBAL_ELECTRONICS','GLOBAL_ELECTRONICS'[Category]))
 SubCategory = RELATED('Products'[SubCategory])
-Explanation: Analyzes product category performance distribution and customer engagement across subcategories.
+```
+**Explanation:** Highlights which categories/subcategories generate higher orders, sales, and attract more customers.  
 
-4. Count of Product Name by Category and Brand (Bar – Horizontal)
-Dataset: GLOBAL_ELECTRONICS
+---
 
-X-axis: Count of Product Name
-
-Y-axis: Category
-
-Legend: Brand
--- New Measure
+### Row 2
+**4. Count of Product Name by Category and Brand (Stacked Bar)**  
+- **X-axis:** Category  
+- **Y-axis:** Product Count  
+- **Legend:** Brand  
+```dax
 Product Name Count = DISTINCTCOUNT('GLOBAL_ELECTRONICS'[Product_Name])
-Explanation: Shows product portfolio diversity across categories and brand presence in each segment.
-5. Profit, Total Orders, and Total Sales by State (Column Chart)
+```
+**Explanation:** Shows how product variety is distributed across brands within each category.  
 
-X-axis: Profit
-
-Y-axis: State
--- New Measure
+**5. Profit, Total Orders, and Total Sales by State (Column Chart)**  
+- **X-axis:** State  
+- **Y-axis:** Sales, Orders, Profit  
+```dax
 Total Profit = SUM('Orders'[Profit])
-Explanation: Highlights sales and profitability by state.
+```
+**Explanation:** Reveals regional performance with top states contributing more revenue and profitability.  
 
-
-6. Count of CustomerKey and Total Sales by Age Category (Column Chart)
-X-axis: Age Category
-
-Y-axis: Count of CustomerKey
--- New Measure
+**6. Count of CustomerKey and Total Sales by Age Category (Column Chart)**  
+- **X-axis:** Age Group  
+- **Y-axis:** Customer Count & Sales  
+```dax
 Age Bin =
 SWITCH(
     TRUE(),
@@ -114,65 +122,74 @@ SWITCH(
     Customers[Age] <= 45, "36-45",
     "46+"
 )
-Explanation: Shows customer demographics and sales contribution by age group.
+```
+**Explanation:** Highlights customer distribution by age and spending patterns, showing key demographics.  
 
-7. Total Sales and Total Customers by Gender (Pie Chart)
-Legend: Gender
+---
 
-Values: Total Sales
--- New Measure
-Sales by Gender = 
-CALCULATE(
-    [Total Sales],
-    ALLEXCEPT('GLOBAL_ELECTRONICS', 'GLOBAL_ELECTRONICS'[Gender])
-)
+### Row 3
+**7. Total Sales and Total Customers by Gender (Pie Chart)**  
+- **Legend:** Gender  
+- **Values:** Sales, Customers  
+```dax
+Sales by Gender =
+CALCULATE([Total Sales], ALLEXCEPT('GLOBAL_ELECTRONICS','GLOBAL_ELECTRONICS'[Gender]))
+Customers by Gender =
+CALCULATE([Total Customers], ALLEXCEPT('GLOBAL_ELECTRONICS','GLOBAL_ELECTRONICS'[Gender]))
+```
+**Explanation:** Gender split of customers and their contribution to sales.  
 
--- New Measure
-Customers by Gender = 
-CALCULATE(
-    [Total Customers],
-    ALLEXCEPT('GLOBAL_ELECTRONICS', 'GLOBAL_ELECTRONICS'[Gender])
-)
-Explanation: Gender-based market segmentation analysis showing purchasing power distribution.
+**8. Total Orders by Order Day (Column Chart)**  
+- **X-axis:** Day of Week  
+- **Y-axis:** Order Count  
+```dax
+Order Day = FORMAT('Orders'[OrderDate], "dddd")
+```
+**Explanation:** Identifies busiest order days, useful for staffing and logistics planning.  
 
-8. Total Orders by Order Day (Bar Chart)
-X-axis: Order Day
+**9. Total Sales, Sales Target, Total Customers, and Profit by Year (Clustered Column)**  
+- **X-axis:** Year  
+- **Y-axis:** Sales, Profit, Customers  
+```dax
+Sales Target = [Total Sales] * 1.1
+```
+**Explanation:** Compares actual performance with targets and profit margins annually.  
 
-Y-axis: Total Orders
--- Order Day = FORMAT('Orders'[OrderDate], "dddd")
-Explanation: Reveals busiest weekdays for orders.
+---
 
-9. Total Sales, Sales Target, Total Customers, and Profit by Year (Clustered Column)
-X-axis: Year
-Y-axis: Total Sales
-Explanation: Compares yearly sales to targets with profit and customer growth.
-
-10. Count of Exchange by Year and Currency (Pie Chart)
-Legend: Currency
-
-Values: Count of Exchange
--- New Measure
+### Row 4
+**10. Count of Exchange by Year and Currency (Pie/Donut)**  
+- **Legend:** Currency  
+- **Values:** Count of Exchange  
+```dax
 Exchange Count = COUNT('Orders'[Currency])
-Explanation: Shows transaction counts segmented by year and currency.
+```
+**Explanation:** Shows how international sales transactions vary by year and currency type.  
 
+**11. Total Sales, Profit, and Total Quantity by Brand (Bar Chart)**  
+- **X-axis:** Brand  
+- **Y-axis:** Sales, Profit, Quantity  
+```dax
+Sales by Brand = SUM('Orders'[Sales])  
+Quantity by Brand = SUM('Orders'[Quantity])  
+Profit by Brand = SUM('Orders'[Profit])
+```
+**Explanation:** Highlights brand-level performance by revenue and profitability.  
 
-11. Total Sales, Profit, and Total Quantity by Brand (Bar Chart)
+**12. Count of CustomerKey by Continent (Donut Chart)**  
+- **Legend:** Continent  
+- **Values:** Customer Count  
+```dax
+Continent = RELATED('Geography'[Continent])
+```
+**Explanation:** Displays customer distribution globally, showing dominance in North America and Europe.  
 
-X-axis: Brand
+---
 
-Y-axis:  Total Sales
---Sales by Brand = SUM('Orders'[Sales])
---Quantity by Brand = SUM('Orders'[Quantity])
---Profit by Brand = SUM('Orders'[Profit])
-Explanation: Brand performance comparison showing sales effectiveness, profitability, and volume metrics.
+## 📥 Dashboard PDF
+[📄 View Dashboard PDF](https://github.com/sathishkumarj03/global-electronics-analysis/raw/main/GlobalElectronics_Dashboard.pdf)
 
-12. Count of CustomerKey by Continent (Donut Chart)
-Legend: Continent
+---
 
-Values: Count of CustomerKey
-Explanation: Global customer distribution analysis showing international market penetration and regional focus areas.
-
-
-
-
-
+## 👨‍💻 Created by
+**Sathish** – Power BI & SQL Developer
