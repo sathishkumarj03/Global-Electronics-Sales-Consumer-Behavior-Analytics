@@ -187,7 +187,7 @@ Continent = RELATED('Geography'[Continent])
 ---
 
 ## 📥 Dashboard PDF
-[📄 View Dashboard PDF](https://github.com/sathishkumarj03/global-electronics-analysis/raw/main/GlobalElectronics_Dashboard.pdf)
+[📄 View Dashboard PDF](https://github.com/sathishkumarj03/Global-Electronics-Sales-Consumer-Behavior-Analytics/blob/main/global%20electronics%20sales%20and%20consumer%20behaviour%20analytics.pdf)
 
 ---
 
